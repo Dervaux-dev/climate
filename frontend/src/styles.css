@@ -1,0 +1,469 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f3f7fb;
+  color: #0d1726;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #214a7f;
+  color: white;
+  padding: 1rem 1.5rem;
+}
+
+.topbar .brand {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.topbar nav a {
+  color: white;
+  margin-left: 1rem;
+  text-decoration: none;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.page {
+  padding: 1rem 0;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 3rem);
+}
+
+.page-header p {
+  margin: 0.6rem 0 0;
+  color: #425d7f;
+}
+
+.grid-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.farm-card,
+.panel,
+.form-panel {
+  background: white;
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 24px 80px rgba(15, 33, 71, 0.06);
+}
+
+.farm-card h3 {
+  margin: 0 0 0.6rem;
+}
+
+.farm-card p,
+.detail-grid p,
+.data-list li,
+.form-panel label {
+  margin: 0.4rem 0;
+  color: #4a617b;
+}
+
+.button,
+.button-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #214a7f;
+  color: white;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-small {
+  font-size: 0.9rem;
+  padding: 0.55rem 0.85rem;
+}
+
+.form-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-panel label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 500;
+}
+
+.form-panel input {
+  padding: 0.8rem 1rem;
+  border: 1px solid #d9e2ef;
+  border-radius: 12px;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.data-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.status {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 15px;
+  background: #eef3fb;
+  color: #154b91;
+}
+
+.status.error {
+  background: #ffe5e5;
+  color: #a11b1b;
+}
+
+@media (max-width: 760px) {
+  .detail-grid,
+  .grid-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Health Status Card */
+.health-card {
+  background: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-left: 6px solid;
+  box-shadow: 0 24px 80px rgba(15, 33, 71, 0.06);
+}
+
+.health-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.status-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.health-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.health-score {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0.4rem 0;
+  color: #214a7f;
+}
+
+.health-message {
+  margin: 0.6rem 0;
+  color: #4a617b;
+}
+
+.farm-crop-info {
+  margin-top: 0.8rem;
+}
+
+.badge {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.badge.offline {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+/* Map Drawer */
+.map-drawer {
+  margin-bottom: 1rem;
+}
+
+.map-drawer .leaflet-container {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Forms */
+.form-panel select {
+  padding: 0.8rem 1rem;
+  border: 1px solid #d9e2ef;
+  border-radius: 12px;
+  font-family: inherit;
+}
+
+.form-section h3 {
+  margin: 0 0 1rem;
+  color: #214a7f;
+}
+
+/* Alerts Panel */
+.alerts-panel {
+  background: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 24px 80px rgba(15, 33, 71, 0.06);
+}
+
+.alerts-panel h3 {
+  margin: 0 0 1rem;
+  color: #214a7f;
+}
+
+.no-alerts {
+  color: #4a617b;
+  margin: 0;
+}
+
+.alerts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.alert-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+  border-radius: 12px;
+  background: #f0fdf4;
+  border-left: 4px solid #10b981;
+}
+
+.alert-item.alert-warning {
+  background: #fef3c7;
+  border-left-color: #f59e0b;
+}
+
+.alert-item.alert-critical {
+  background: #fee2e2;
+  border-left-color: #ef4444;
+}
+
+.alert-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.alert-item strong {
+  color: #214a7f;
+}
+
+.alert-item p {
+  margin: 0.3rem 0;
+  color: #4a617b;
+  font-size: 0.9rem;
+}
+
+.alert-item small {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+/* Language Switcher */
+.lang-switcher {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.lang-btn.active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Agronomist Dashboard */
+.agronomist-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.farms-list-panel {
+  background: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 80px rgba(15, 33, 71, 0.06);
+  height: fit-content;
+}
+
+.farms-list-panel h2 {
+  margin: 0 0 1rem;
+  color: #214a7f;
+}
+
+.farms-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.farm-monitor-card {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 1rem;
+  border-left: 4px solid;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.farm-monitor-card:hover {
+  background: #f3f4f6;
+  box-shadow: 0 4px 12px rgba(15, 33, 71, 0.1);
+}
+
+.monitor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.monitor-header h4 {
+  margin: 0;
+  color: #214a7f;
+}
+
+.health-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.farm-monitor-card p {
+  margin: 0.3rem 0;
+  color: #4a617b;
+  font-size: 0.9rem;
+}
+
+.advisory-panel {
+  background: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 80px rgba(15, 33, 71, 0.06);
+}
+
+.advisory-panel h2 {
+  margin: 0 0 1.5rem;
+  color: #214a7f;
+}
+
+.advisory-content {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.advisory-section {
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 12px;
+  border-left: 4px solid #214a7f;
+}
+
+.advisory-section h3 {
+  margin: 0 0 0.8rem;
+  color: #214a7f;
+}
+
+.health-indicator-large {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+}
+
+.health-label {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #214a7f;
+  margin: 0.4rem 0;
+}
+
+.health-score {
+  color: #4a617b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.advisory-text,
+.recommendation-text {
+  margin: 0;
+  color: #4a617b;
+  line-height: 1.6;
+}
+
+.farm-details table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.farm-details td {
+  padding: 0.6rem 0;
+  color: #4a617b;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.farm-details td:first-child {
+  font-weight: 500;
+  width: 40%;
+}
+
+@media (max-width: 1024px) {
+  .agronomist-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .farms-list-panel {
+    height: auto;
+  }
+}
